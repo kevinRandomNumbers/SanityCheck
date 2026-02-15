@@ -601,6 +601,7 @@ http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&res
   - [ ] Change IDs in URL: `/user/123` → `/user/124`
   - [ ] Change IDs in POST body: `{"user_id": 123}` → `{"user_id": 124}`
   - [ ] Test numeric, UUID, sequential IDs
+  - [ ] Replace UUID with null UUID (`00000000-0000-0000-0000-000000000000`) to trigger error messages / information disclosure
 
 ### Vertical Privilege Escalation
 
@@ -1045,6 +1046,27 @@ ${7*7}
 
 ---
 
+## Hash Recognition
+
+| Hash Type | Length | Character Set | Example |
+|-----------|--------|---------------|---------|
+| **MD5** | 32 hex chars | `[a-f0-9]` | `5d41402abc4b2a76b9719d911017c592` |
+| **SHA-1** | 40 hex chars | `[a-f0-9]` | `aaf4c61ddcc5e8a2dabede0f3b482cd9aea9434d` |
+| **SHA-256** | 64 hex chars | `[a-f0-9]` | `2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e...` |
+| **SHA-512** | 128 hex chars | `[a-f0-9]` | `9b71d224bd62f3785d96d46ad3ea3d73319bfbc...` |
+| **bcrypt** | 60 chars | Starts with `$2a$`, `$2b$`, or `$2y$` | `$2a$10$N9qo8uLOickgx2ZMRZoMye...` |
+| **sha256crypt** | Variable | Starts with `$5$` | `$5$rounds=5000$salt$hash...` |
+| **sha512crypt** | Variable | Starts with `$6$` | `$6$rounds=5000$salt$hash...` |
+
+### Quick Identification Tips
+
+- [ ] **By length**: 32 = MD5, 40 = SHA-1, 64 = SHA-256, 128 = SHA-512
+- [ ] **By prefix**: `$2a$` = bcrypt, `$5$` = sha256crypt, `$6$` = sha512crypt, `$apr1$` = Apache MD5
+- [ ] **Tools**: `hashid <hash>` or `hashcat --identify <hash>` or `hash-identifier`
+- [ ] **Hashcat modes**: MD5 = `-m 0`, SHA-1 = `-m 100`, SHA-256 = `-m 1400`, bcrypt = `-m 3200`
+
+---
+
 ## Low-Hanging Fruit (Quick Wins)
 
 - [ ] **Default pages/credentials**
@@ -1057,22 +1079,5 @@ ${7*7}
 - [ ] **Missing HttpOnly flag on cookies**
 - [ ] **Auto-login after registration** (session fixation risk)
 - [ ] **Circular GraphQL queries** (DoS)
-
----
-
-## Chaining Strategies
-
-### Common Chains
-
-1. **XSS → Session Hijacking → Account Takeover**
-2. **SSRF → AWS Metadata → Credential Theft**
-3. **SQLi → Database Dump → Credential Reuse**
-4. **File Upload → LFI → RCE**
-5. **XXE → SSRF → Internal Service Exploitation**
-6. **Prototype Pollution → XSS → Account Takeover**
-7. **CSRF → Privilege Escalation**
-8. **Open Redirect → OAuth Token Theft**
-9. **IDOR → Mass Data Exfiltration**
-10. **GraphQL Introspection → Information Disclosure → Privilege Escalation**
 
 ---
