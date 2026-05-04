@@ -74,6 +74,9 @@
   - [ ] Reset link doesn't expire
   - [ ] Host header injection in reset emails
 
+- [ ] **Paywall Bypass**
+  - [ ] `User-Agent: Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Googlebot/2.1; +http://www.google.com/bot.html) Chrome/146.0.0.0 Safari/537.36`
+
 ### Brute Force Protection
 
 - [ ] **Rate limiting bypass**
